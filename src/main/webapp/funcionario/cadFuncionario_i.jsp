@@ -10,8 +10,8 @@
 	<body class="bg-secondary">
 
 		<div class="container">
-			<s:form action="/novoFuncionarios.action">
-
+			<s:form action="%{funcionarioVo.rowid != null ? 'atualizarFuncionarios' : 'novoFuncionarios'}">
+			<!--<s:hidden name="funcionarioVo.rowid"/>-->
 				<div class="card mt-5">
 					<div class="card-header">
 						<div class="row">
@@ -21,12 +21,18 @@
 							</div>
 							
 							<div class="col-sm">
-								<h5 class="card-title">Novo Funcionário</h5>
+								<s:if test="%{funcionarioVo.rowid == null || funcionarioVo.rowid.trim() == ''}">
+							        <h5 class="card-title">Novo Funcionário</h5>
+							    </s:if>
+							    <s:else>
+							        <h5 class="card-title">Editar Funcionário</h5>
+								 </s:else>
 							</div>
 						</div>
 					</div>
 					
 					<div class="card-body">
+						<s:actionerror cssClass="alert alert-danger" />
 						<div class="row align-items-center">
 							<label for="id" class="col-sm-1 col-form-label text-center">
 								Código:

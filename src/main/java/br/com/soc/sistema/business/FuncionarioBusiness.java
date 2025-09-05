@@ -33,6 +33,23 @@ public class FuncionarioBusiness {
 		
 	}	
 	
+	public void atualizarFuncionario (FuncionarioVo funcionarioVo) {
+		try {
+			 	System.out.println("Atualizando funcionário com rowid = " + funcionarioVo.getRowid());
+			if(funcionarioVo.getNome().isEmpty())
+		        throw new BusinessException("Nome não pode ser vazio");
+			dao.updateFuncionario(funcionarioVo);
+		}catch(Exception e) {
+			throw new BusinessException("Nao foi possivel realizar a Atualização do registro");
+		}
+	}
+	
+	public void excluirFuncionario (FuncionarioVo funcionarioVo) {
+		//IMPLEMENTAR VALIDAÇÃO DE COMPROMISSOS DEPOIS
+		
+		dao.deleteFuncionario(funcionarioVo);
+	}
+	
 	public List<FuncionarioVo> filtrarFuncionarios(FuncionarioFilter filter){
 		List<FuncionarioVo> funcionarios = new ArrayList<>();
 		

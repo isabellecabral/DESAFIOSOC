@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import br.com.soc.sistema.exception.BusinessException;
 import br.com.soc.sistema.vo.FuncionarioVo;
 
 public class FuncionarioDao extends Dao {
@@ -103,5 +104,40 @@ public class FuncionarioDao extends Dao {
 			e.printStackTrace();
 		}		
 		return null;
+	}
+	
+	
+	public void updateFuncionario (FuncionarioVo funcionarioVo) throws Exception {
+		StringBuilder query = new StringBuilder("UPDATE funcionario SET nm_funcionario = ? WHERE rowid = ?");
+		try(
+				Connection con = getConexao();
+				PreparedStatement  ps = con.prepareStatement(query.toString())){
+				
+				int i=1;
+				ps.setString(i++, funcionarioVo.getNome());
+		        ps.setInt(i++, Integer.parseInt(funcionarioVo.getRowid()));
+				ps.executeUpdate();
+			}catch (Exception e) {
+				e.printStackTrace();
+				throw e;
+			}
+	}
+	
+	public void deleteFuncionario (FuncionarioVo funcionarioVo) {
+		StringBuilder query = new StringBuilder("DELETE FROM funcionario WHERE rowid = ?");
+		try(
+				Connection con = getConexao();
+				PreparedStatement  ps = con.prepareStatement(query.toString())){
+				
+				int i=1;
+				ps.setInt(i++, Integer.parseInt(funcionarioVo.getRowid()));
+				ps.executeUpdate();
+		 	} catch (NumberFormatException e) {
+		 		
+		 		//Rever o Construtor da Business Exception caso o futuro eu queira adicionar a mensagem original de erro
+		 		 throw new BusinessException("Código do funcionário inválido");
+		 	}catch (SQLException e) {
+				e.printStackTrace();
+			}
 	}
 }

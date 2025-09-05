@@ -49,6 +49,32 @@ public class FuncionarioAction extends Action {
 		
 		return INPUT;
 	}
+
+	
+	public String atualizar() {
+	    System.out.println("FuncVo.rowid: " + funcionarioVo.getRowid());
+	    System.out.println("FuncVo.nome: " + funcionarioVo.getNome());
+
+	    if(funcionarioVo.getNome() == null || funcionarioVo.getNome().trim().isEmpty()) {
+	        addActionError("O nome do funcionário é obrigatório.");
+	        return INPUT; // Retorna para o mesmo JSP com a mensagem
+	    }
+
+	    business.atualizarFuncionario(funcionarioVo);
+	    return REDIRECT;
+	}
+	
+	public String excluir() {
+		
+		System.out.println("FuncVo.rowid: " + funcionarioVo.getRowid());
+
+		if(funcionarioVo.getRowid()==null)
+			return REDIRECT;
+		business.excluirFuncionario(funcionarioVo);
+		return REDIRECT;
+	}
+	
+	
 	
 	public List<OpcoesComboBuscar> getListaOpcoesCombo(){
 		return Arrays.asList(OpcoesComboBuscar.values());

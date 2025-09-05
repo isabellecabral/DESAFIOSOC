@@ -49,18 +49,31 @@
 							<tr>
 								<td>${rowid}</td>
 								<td>${nome}</td>
+						
 								<td class="text-end">
 									<s:url action="editarFuncionarios" var="editar">
-										<s:param name="funcionarioVo.rowid" value="rowid"></s:param>
+										<s:param name="funcionarioVo.rowid" value="%{rowid}"></s:param> 
 									</s:url>
 
 									<a href="${editar}" class="btn btn-warning text-white">
 										<s:text name="label.editar"/>
 									</a>
 
-									<a href="#" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmarExclusao">
+									
+									<!--<a href="#" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmarExclusao">
 										<s:text name="label.excluir"/>
-									</a>
+									</a> -->
+									
+									
+									<!--<a href="#" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmarExclusao">
+									    <s:text name="label.excluir"/>
+									</a>-->
+									
+									<s:a href="#" class="btn btn-danger btn-excluir" 
+									     data-bs-toggle="modal" data-bs-target="#confirmarExclusao" 
+									     data-rowid="%{rowid}">
+									    <s:text name="label.excluir"/>
+									</s:a>
 								</td>
 							</tr>
 						</s:iterator>
@@ -104,7 +117,11 @@
 	        	<a class="btn btn-secondary" data-bs-dismiss="modal" aria-label="Close">
 					<s:text name="label.nao"/>
 				</a>
-	        	
+				
+				<s:url action="excluirFuncionarios" var="excluir">
+				    <s:param name="funcionarioVo.rowid" value="%{rowid}"></s:param>
+				</s:url>
+				
 				<s:a id="excluir" class="btn btn-primary" style="width: 75px;">
 					<s:text name="label.sim"/>
 				</s:a>						
@@ -114,5 +131,6 @@
 		</div>
 		
 		<script src="webjars/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+		<script src="js/ExcluirFuncionario.js"></script>
 	</body>
 </html>
