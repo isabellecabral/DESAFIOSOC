@@ -21,10 +21,20 @@ public class AgendaAction extends Action{
 	
 	public String novo() {
 		if(agendaVo.getNome() == null|| agendaVo.getNome().isEmpty()) 
+		{
+	        addActionError("O nome da agenda é obrigatório.");
+			agendaVo.setRowid(null);
 			return INPUT;
+		}
 		
-		business.salvarAgenda(agendaVo);
-		return REDIRECT;
+        try {
+            business.salvarAgenda(agendaVo);
+        }catch(BusinessException e) {
+        	agendaVo.setRowid(null);
+        	 addActionError("Erro ao salvar compromisso: " + e.getMessage());
+             return INPUT;
+        }   
+        return REDIRECT;
 	}
 	
 	

@@ -33,7 +33,6 @@ public class CompromissoBusiness {
 	
 	public void salvarCompromisso(CompromissoVo compromissoVo) {
 		
-			//por que não dentro do try?
 			validarCamposObrigatorios(compromissoVo);	
 			validarFuncionario(compromissoVo.getFuncionarioId());
 			validarAgenda(compromissoVo.getAgendaId());

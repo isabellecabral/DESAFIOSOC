@@ -41,12 +41,14 @@ public class CompromissoAction extends Action{
 		carregarListas();
 		
         if(!validarCompromissos()) {
+        	compromissoVo.setRowid(null);
         	return INPUT;
         }
         
         try {
             business.salvarCompromisso(compromissoVo);
         }catch(BusinessException e) {
+        	compromissoVo.setRowid(null);
         	 addActionError("Erro ao salvar compromisso: " + e.getMessage());
              return INPUT;
         }    

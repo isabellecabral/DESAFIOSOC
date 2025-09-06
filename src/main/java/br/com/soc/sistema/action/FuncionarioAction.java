@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import br.com.soc.sistema.business.FuncionarioBusiness;
+import br.com.soc.sistema.exception.BusinessException;
 import br.com.soc.sistema.filter.FuncionarioFilter;
 import br.com.soc.sistema.infra.Action;
 import br.com.soc.sistema.infra.OpcoesComboBuscar;
@@ -33,12 +34,22 @@ public class FuncionarioAction extends Action {
 	}
 	
 	public String novo() {
-		if(funcionarioVo.getNome() == null)
-			return INPUT;
-		
-		business.salvarFuncionario(funcionarioVo);
-		
+		 
+		if(funcionarioVo.getNome() == null || funcionarioVo.getNome().trim().isEmpty()) 
+		 {
+		        addActionError("O nome do funcionário é obrigatório.");
+	        	funcionarioVo.setRowid(null);
+		        return INPUT;
+	    }		
+		try {
+            business.salvarFuncionario(funcionarioVo);
+        }catch(BusinessException e) {
+        	funcionarioVo.setRowid(null);
+        	 addActionError("Erro ao salvar compromisso: " + e.getMessage());
+             return INPUT;
+        }    
 		return REDIRECT;
+
 	}
 	
 	public String editar() {

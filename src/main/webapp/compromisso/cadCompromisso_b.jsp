@@ -1,9 +1,9 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"  pageEncoding="UTF8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"  pageEncoding="UTF-8"%>
 <%@ taglib prefix="s" uri="/struts-tags" %>
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF8">
+    <meta charset="UTF-8">
     <title><s:text name="label.titulo.pagina.consulta"/></title>
     <link rel='stylesheet' href='webjars/bootstrap/5.1.3/css/bootstrap.min.css'>
 </head>
@@ -25,6 +25,9 @@
                     <th><s:text name="label.descricao"/></th>
                     <th><s:text name="label.agenda"/></th>
                     <th><s:text name="label.funcionario"/></th>
+					<th><s:text name="label.data"/></th>
+					<th><s:text name="label.hora"/></th>
+
                     <th class="text-end"><s:text name="label.acao"/></th>
                 </tr>
             </thead>
@@ -33,8 +36,11 @@
                     <tr>
                         <td>${rowid}</td>
                         <td>${descricao}</td>
-                        <td>${agenda.nome}</td>
-                        <td>${funcionario.nome}</td>
+                        <td>${agendaId}</td>
+                        <td>${funcionarioId}</td>
+						<td>${data}</td>
+						<td>${hora}</td>
+
                         <td class="text-end">
                             <s:url action="editarCompromissos" var="editar">
                                 <s:param name="compromissoVo.rowid" value="%{rowid}"/>
@@ -52,7 +58,7 @@
             </tbody>
             <tfoot class="table-secondary">
                 <tr>
-                    <td colspan="5">
+                    <td colspan="7">
                         <s:url action="novoCompromissos" var="novo"/>
                         <a href="${novo}" class="btn btn-success"><s:text name="label.novo"/></a>
                     </td>

@@ -1,16 +1,16 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"  pageEncoding="UTF8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"  pageEncoding="UTF-8"%>
 <%@ taglib prefix="s" uri="/struts-tags" %>
 <!DOCTYPE html>
 <html>
 	<head>
-		<meta charset="UTF8">
+		<meta charset="UTF-8">
 		<title><s:text name="label.titulo.pagina.cadastro"/></title>
 		<link rel='stylesheet' href='webjars/bootstrap/5.1.3/css/bootstrap.min.css'>
 	</head>
 	<body class="bg-secondary">
 
 		<div class="container">
-			<s:form action="%{funcionarioVo.rowid != null ? 'atualizarFuncionarios' : 'novoFuncionarios'}">
+			<s:form action="%{funcionarioVo.rowid != null ? 'atualizarFuncionarios' : 'novoFuncionarios'}" >
 			<!--<s:hidden name="funcionarioVo.rowid"/>-->
 				<div class="card mt-5">
 					<div class="card-header">

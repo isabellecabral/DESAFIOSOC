@@ -1,16 +1,16 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"  pageEncoding="UTF8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"  pageEncoding="UTF-8"%>
 <%@ taglib prefix="s" uri="/struts-tags" %>
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF8">
+    <meta charset="UTF-8">
     <title><s:text name="label.titulo.pagina.cadastro"/></title>
     <link rel='stylesheet' href='webjars/bootstrap/5.1.3/css/bootstrap.min.css'>
 </head>
 <body class="bg-secondary">
 <div class="container">
-    <s:form action="%{compromissoVo.rowid != null ? 'atualizarCompromissos' : 'novoCompromissos'}">
-        <s:hidden name="compromissoVo.rowid"/>
+	<s:form id="formCompromisso" action="%{compromissoVo.rowid != null ? 'atualizarCompromissos' : 'novoCompromissos'}">
+	    <s:hidden name="compromissoVo.rowid"/>
         <div class="card mt-5">
             <div class="card-header">
                 <div class="row">
@@ -63,12 +63,15 @@
                     </div>
                 </div>
 
+				
                 <div class="row align-items-center mt-3">
                     <label for="data" class="col-sm-2 col-form-label text-center">
                         <s:text name="label.data"/>
                     </label>
                     <div class="col-sm-4">
-                        <s:textfield cssClass="form-control" name="compromissoVo.data"/>
+                        <s:textfield cssClass="form-control" 
+						name="compromissoVo.data"
+						placeholder="2025-09-08"/>
                     </div>
                 </div>
 
@@ -77,18 +80,37 @@
                         <s:text name="label.hora"/>
                     </label>
                     <div class="col-sm-4">
-                        <s:textfield cssClass="form-control" name="compromissoVo.hora"/>
+                        <s:textfield cssClass="form-control" 
+						name="compromissoVo.hora"
+						placeholder="09:30"/>
                     </div>
                 </div>
+				
+				
             </div>
 
             <div class="card-footer">
                 <button class="btn btn-primary col-sm-4 offset-sm-1"><s:text name="label.salvar"/></button>
-                <button type="reset" class="btn btn-secondary col-sm-4 offset-sm-2"><s:text name="label.limparFormulario"/></button>
+                <button type="button" class="btn btn-secondary col-sm-4 offset-sm-2" onclick="limparFormulario()"><s:text name="label.limparFormulario"/></button>
             </div>
         </div>
     </s:form>
 </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+
+<script>
+$(document).ready(function(){
+    // Máscara para data YYYY-MM-DD
+    $('input[name="compromissoVo.data"]').mask('0000-00-00');
+
+    // Máscara para hora HH:mm
+    $('input[name="compromissoVo.hora"]').mask('00:00');
+});
+</script>
+
 <script src="webjars/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+<script src="js/limparFormulario.js"></script>
 </body>
 </html>
