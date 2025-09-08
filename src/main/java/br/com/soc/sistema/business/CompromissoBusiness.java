@@ -20,6 +20,9 @@ public class CompromissoBusiness {
 	
 	private DateTimeFormatter dataFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
     private DateTimeFormatter horaFormatter = DateTimeFormatter.ofPattern("HH:mm");
+    
+    private DateTimeFormatter dataFormatterEntrada = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+
 	
 	public CompromissoBusiness(){
 		this.dao = new CompromissoDao();
@@ -33,11 +36,15 @@ public class CompromissoBusiness {
 	
 	public void salvarCompromisso(CompromissoVo compromissoVo) {
 		
+			LocalDate data = LocalDate.parse(compromissoVo.getData(), dataFormatterEntrada);
+			compromissoVo.setData(data.format(dataFormatter));
+		
 			validarCamposObrigatorios(compromissoVo);	
 			validarFuncionario(compromissoVo.getFuncionarioId());
 			validarAgenda(compromissoVo.getAgendaId());
 			validarDisponibilidade(compromissoVo);
-		try {		
+		try {	
+			
 			dao.insertCompromisso(compromissoVo);
 		} catch (Exception e) {
 			throw new BusinessException("Nao foi possivel realizar a inclusao do compromisso");
@@ -48,11 +55,15 @@ public class CompromissoBusiness {
 	
 	public void atualizarCompromisso(CompromissoVo compromissoVo) {
 
+		LocalDate data = LocalDate.parse(compromissoVo.getData(), dataFormatterEntrada);
+		compromissoVo.setData(data.format(dataFormatter));
+		
 		validarCamposObrigatorios(compromissoVo);
 		validarFuncionario(compromissoVo.getFuncionarioId());
 		validarAgenda(compromissoVo.getAgendaId());
 		validarDisponibilidade(compromissoVo);
 		try {
+			
 			dao.updateCompromisso(compromissoVo);
 		}catch(Exception e) {
 			throw new BusinessException("Nao foi possivel atualizar o compromisso");
@@ -83,19 +94,19 @@ public class CompromissoBusiness {
 	
 	private void validarCamposObrigatorios(CompromissoVo compromissoVo) {
 		
-		if(compromissoVo.getFuncionarioId() == null) {
-			throw new BusinessException ("O funcionário responsável é obrigatório");
-		}
-		if(compromissoVo.getAgendaId() == null) {
+		if(compromissoVo.getAgendaId() == null || compromissoVo.getAgendaId().trim().isEmpty()) {
 			throw new BusinessException ("A agenda é obrigatória");
 		}
-		if(compromissoVo.getDescricao() == null) {
+		if(compromissoVo.getFuncionarioId() == null || compromissoVo.getFuncionarioId().trim().isEmpty()) {
+			throw new BusinessException ("O funcionário responsável é obrigatório");
+		}
+		if(compromissoVo.getDescricao() == null || compromissoVo.getDescricao().trim().isEmpty()) {
 			throw new BusinessException ("A descrição do compromisso é obrigatória");
 		}
-		if (compromissoVo.getData() == null ){
+		if (compromissoVo.getData() == null || compromissoVo.getData().trim().isEmpty() ){
             throw new BusinessException("A data do compromisso é obrigatória.");
         }
-        if (compromissoVo.getHora() == null ) {
+        if (compromissoVo.getHora() == null || compromissoVo.getHora().trim().isEmpty()) {
             throw new BusinessException("O horário do compromisso é obrigatório.");
         }
 				
@@ -133,9 +144,6 @@ public class CompromissoBusiness {
             throw new BusinessException("Data ou hora inválida.");
         }
 	    	 
-		if (hora.isBefore(LocalTime.of(6, 0)) || hora.isAfter(LocalTime.of(18,0))) {
-	        throw new BusinessException("Compromissos não podem ser agendados à noite (somente entre 06h e 18h).");
-		}
 
 	    AgendaVo agenda = agendaDao.findByCodigo(Integer.parseInt(compromissoVo.getAgendaId()));
 	    if (agenda != null) {
@@ -147,6 +155,11 @@ public class CompromissoBusiness {
 		    if ("Tarde".equalsIgnoreCase(periodo) && (hora.isBefore(LocalTime.of(12, 0))|| hora.isAfter(LocalTime.of(18,0)))) {
 		        throw new BusinessException("Compromissos dessa agenda só podem ser marcados à tarde (12h às 18h).");
 		    }
+		    if ("Ambos".equalsIgnoreCase(periodo) && (hora.isBefore(LocalTime.of(6,0)) || hora.isAfter(LocalTime.of(18,0)))) {
+		    
+		            throw new BusinessException("Compromissos dessa agenda só podem ser marcados entre 06h e 18h.");
+		     }
+		    
 	    }
 	}
 }

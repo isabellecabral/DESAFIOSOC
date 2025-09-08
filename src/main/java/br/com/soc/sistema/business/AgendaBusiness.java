@@ -52,13 +52,10 @@ public class AgendaBusiness {
 	   
     
     public void salvarAgenda(AgendaVo agendaVo) {
+	    
+    	//deixar fora do try para a mensagem de erro não ser engolida
+    	validarCamposObrigatorios(agendaVo);
 		try {
-			if(agendaVo.getNome().isEmpty() || agendaVo.getNome().trim().isEmpty()) {
-				throw new IllegalArgumentException("Nome da Agenda não pode ser em branco");
-			}
-			if (agendaVo.getPeriodoDisponivel() == null || agendaVo.getPeriodoDisponivel().trim().isEmpty()) {
-	            throw new BusinessException("Período disponível é obrigatório.");
-			}
 			dao.insertAgenda(agendaVo);
 			}catch (Exception e) {
 			throw new BusinessException("Nao foi possivel realizar a inclusao do registro");
@@ -70,13 +67,9 @@ public class AgendaBusiness {
    
     
     public void atualizarAgenda(AgendaVo agendaVo) {
-		try {
-			 	System.out.println("Atualizando funcionário com rowid = " + agendaVo.getRowid());
-			if(agendaVo.getNome().isEmpty())
-		        throw new BusinessException("Nome da agenda não pode ser vazio");
-			 if (agendaVo.getPeriodoDisponivel() == null || agendaVo.getPeriodoDisponivel().trim().isEmpty()) {
-		            throw new BusinessException("Período disponível é obrigatório.");
-		        }
+    	
+    	validarCamposObrigatorios(agendaVo);
+    	try {
 			dao.updateAgenda(agendaVo);
 		}catch(Exception e) {
 			throw new BusinessException("Nao foi possivel realizar a Atualização do registro");
@@ -85,12 +78,31 @@ public class AgendaBusiness {
     
       
     public void excluirAgenda (AgendaVo agendaVo) {
-		//IMPLEMENTAR VALIDAÇÃO DE COMPROMISSOS DEPOIS
 
-		dao.deleteAgenda(agendaVo);
+    	int qtd = dao.contarCompromissosPorAgenda(agendaVo.getRowid());
+    	if(qtd>0) {
+    		throw new BusinessException ("Não é possível excluir a agenda. Existem compromissos nela");
+    	}
+    	try {
+    		dao.deleteAgenda(agendaVo);
+    	}catch(Exception e) {
+            throw new BusinessException("Não foi possível excluir o compromisso");
+    	}
 	}
     
     
   
+    
+//VALIDAÇÃO --------------------------------------------------------------------------------------------------------------
+    
+    private void validarCamposObrigatorios(AgendaVo agendaVo) {
+    	if(agendaVo.getNome() ==null|| agendaVo.getNome().trim().isEmpty()) {
+			throw new BusinessException("Nome da Agenda não pode ser em branco");
+		}
+		if (agendaVo.getPeriodoDisponivel() == null || agendaVo.getPeriodoDisponivel().trim().isEmpty()) {
+            throw new BusinessException("Período disponível é obrigatório.");
+		}	
+	}
+    
 	
 }

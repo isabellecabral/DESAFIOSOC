@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import com.opensymphony.xwork2.ActionContext;
+
 import br.com.soc.sistema.business.FuncionarioBusiness;
 import br.com.soc.sistema.exception.BusinessException;
 import br.com.soc.sistema.filter.FuncionarioFilter;
@@ -24,6 +26,9 @@ public class FuncionarioAction extends Action {
 		return SUCCESS;
 	}
 	
+	
+	//IMPLEMENTAR LISTA DE FUNCIONARIOS SE NÃO DER CERTO
+	
 	public String filtrar() {
 		if(filtrar.isNullOpcoesCombo())
 			return REDIRECT;
@@ -34,29 +39,29 @@ public class FuncionarioAction extends Action {
 	}
 	
 	public String novo() {
-		 
-		if(funcionarioVo.getNome() == null || funcionarioVo.getNome().trim().isEmpty()) 
-		 {
-		        addActionError("O nome do funcionário é obrigatório.");
+		 funcionarioVo = new FuncionarioVo();
+		 return INPUT;
+	}
+	
+	public String salvar() {
+		  try {
+	            business.salvarFuncionario(funcionarioVo);
+	        }catch(BusinessException e) {
+	        	addActionError("Erro ao salvar funcionário: " + e.getMessage());
 	        	funcionarioVo.setRowid(null);
-		        return INPUT;
-	    }		
-		try {
-            business.salvarFuncionario(funcionarioVo);
-        }catch(BusinessException e) {
-        	funcionarioVo.setRowid(null);
-        	 addActionError("Erro ao salvar compromisso: " + e.getMessage());
-             return INPUT;
-        }    
-		return REDIRECT;
-
+	            return INPUT;
+	        }    	
+	        return REDIRECT;
 	}
 	
 	public String editar() {
-		if(funcionarioVo.getRowid() == null)
-			return REDIRECT;
-		
-		funcionarioVo = business.buscarFuncionarioPor(funcionarioVo.getRowid());
+		if(funcionarioVo.getRowid() != null) {
+			
+			funcionarioVo = business.buscarFuncionarioPor(funcionarioVo.getRowid());
+		}else {
+			 funcionarioVo = new FuncionarioVo();
+
+		}
 		
 		return INPUT;
 	}
@@ -66,23 +71,26 @@ public class FuncionarioAction extends Action {
 	    System.out.println("FuncVo.rowid: " + funcionarioVo.getRowid());
 	    System.out.println("FuncVo.nome: " + funcionarioVo.getNome());
 
-	    if(funcionarioVo.getNome() == null || funcionarioVo.getNome().trim().isEmpty()) {
-	        addActionError("O nome do funcionário é obrigatório.");
-	        return INPUT; // Retorna para o mesmo JSP com a mensagem
+	    try {
+	    	business.atualizarFuncionario(funcionarioVo);
+	    }catch(BusinessException e) {
+	    	 addActionError("Erro ao atualizar Funcionário: " + e.getMessage());
+            return INPUT;
 	    }
-
-	    business.atualizarFuncionario(funcionarioVo);
 	    return REDIRECT;
 	}
 	
 	public String excluir() {
 		
-		System.out.println("FuncVo.rowid: " + funcionarioVo.getRowid());
-
-		if(funcionarioVo.getRowid()==null)
-			return REDIRECT;
-		business.excluirFuncionario(funcionarioVo);
-		return REDIRECT;
+		try {
+		      business.excluirFuncionario(funcionarioVo);
+		}catch (BusinessException e) {
+            addActionError("Erro ao excluir Funcionário: " + e.getMessage());
+            funcionarios = business.trazerTodosOsFuncionarios();
+            return INPUT;
+        }
+		ActionContext.getContext().getSession().put("successMessage", "Funcionário e seus compromissos excluídos");
+		return REDIRECT;  
 	}
 	
 	

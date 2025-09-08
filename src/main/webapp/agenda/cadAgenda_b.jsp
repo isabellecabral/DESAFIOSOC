@@ -4,15 +4,30 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Agendas</title>
+    <title><s:text name="label.titulo.pagina.agenda"/></title>
     <link rel='stylesheet' href='webjars/bootstrap/5.1.3/css/bootstrap.min.css'>
 </head>
 <body class="bg-secondary">
 <div class="container">
     <div class="row mt-5 mb-2">
         <div class="col-sm p-0">
-            <s:url action="novoAgendas" var="novo"/>
-            <a href="${novo}" class="btn btn-success">Nova Agenda</a>
+			
+			<s:if test="#session.successMessage != null">
+			    <div class="alert alert-success">
+			        <s:property value="#session.successMessage"/>
+			    </div>
+			    <% session.removeAttribute("successMessage"); %>
+			</s:if>
+
+			<s:if test="#session.errorMessage != null">
+			    <div class="alert alert-danger">
+			        <s:property value="#session.errorMessage"/>
+			    </div>
+			    <% session.removeAttribute("errorMessage"); %>
+			</s:if>
+			
+			<s:url action="novoAgendas" var="novo"/>
+            <a href="${novo}" class="btn btn-success"><s:text name="label.novaAgenda"/></a>
         </div>
     </div>
 
@@ -20,10 +35,10 @@
         <table class="table table-light table-striped align-middle">
             <thead>
                 <tr>
-                    <th>ID</th>
-                    <th>Nome</th>
-                    <th>Período Disponível</th>
-                    <th class="text-end">Ações</th>
+                    <th><s:text name="label.id"/></th>
+                    <th><s:text name="label.nome"/></th>
+                    <th><s:text name="label.periodoDisponivel"/></th>
+                    <th class="text-end"><s:text name="label.acao"/></th>
                 </tr>
             </thead>
             <tbody>
@@ -36,12 +51,12 @@
                             <s:url action="editarAgendas" var="editar">
                                 <s:param name="agendaVo.rowid" value="%{rowid}"/>
                             </s:url>
-                            <a href="${editar}" class="btn btn-warning text-white">Editar</a>
+                            <a href="${editar}" class="btn btn-warning text-white"><s:text name="label.editar"/></a>
 
                             <s:a href="#" class="btn btn-danger btn-excluir" 
                                  data-bs-toggle="modal" data-bs-target="#confirmarExclusao" 
                                  data-rowid="%{rowid}">
-                                Excluir
+                                <s:text name="label.excluir"/>
                             </s:a>
                         </td>
                     </tr>
@@ -56,27 +71,26 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Confirmação</h5>
+                <h5 class="modal-title"><s:text name="label.modal.titulo"/></h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
             </div>
             <div class="modal-body">
-                Tem certeza que deseja excluir esta agenda?
+                <s:text name="label.modal.corpo"/>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-secondary" data-bs-dismiss="modal">Não</button>
-				
+                <button class="btn btn-secondary" data-bs-dismiss="modal"><s:text name="label.nao"/></button>
+                
                 <s:url action="excluirAgendas" var="excluir">
                     <s:param name="agendaVo.rowid" value="%{rowid}"/>
                 </s:url>
-				
-                <s:a id="excluir" class="btn btn-primary" style="width: 75px;">Sim</s:a>
-				
+                
+                <s:a id="excluir" class="btn btn-primary" style="width: 75px;"><s:text name="label.sim"/></s:a>
             </div>
         </div>
     </div>
 </div>
 
-	<script src="webjars/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
-	<script src="js/ExcluirAgenda.js"></script>
+<script src="webjars/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+<script src="js/ExcluirAgenda.js"></script>
 </body>
 </html>

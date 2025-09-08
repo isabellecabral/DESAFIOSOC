@@ -157,4 +157,23 @@ public class AgendaDao extends Dao{
 	        }
 	    }
   
+	 
+	 public int contarCompromissosPorAgenda(String rowid) {
+	        StringBuilder query = new StringBuilder("SELECT COUNT(*) FROM compromisso WHERE agenda_id = ?");
+	        try (Connection con = getConexao();
+	             PreparedStatement ps = con.prepareStatement(query.toString()))
+	        {
+	           ps.setInt(1, Integer.parseInt(rowid));
+	           try (ResultSet rs = ps.executeQuery()) 
+	           {
+	               if(rs.next()) 
+	               {
+	                   return rs.getInt(1);
+	               }
+	           }
+	        }catch(SQLException e) {
+	            throw new BusinessException("Erro ao contar compromissos da agenda");
+	        }
+	        return 0;
+	 }
 }

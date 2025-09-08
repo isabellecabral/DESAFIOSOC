@@ -11,6 +11,16 @@
 		<div class="container">
 			<div class="row mt-5 mb-2">
 				<div class="col-sm p-0">
+					
+					<!--ESTUDAR MELHOR ISSO DEPOIS-->
+					<s:if test="#session.successMessage != null">
+					    <div class="alert alert-success">
+					        <s:property value="#session.successMessage" />
+					    </div>
+					    <s:set var="ignore" value="#session.remove('successMessage')" />
+					</s:if>
+					
+			      <s:actionerror cssClass="alert alert-danger"/>
 					<s:form action="/filtrarFuncionarios.action">
 						<div class="input-group">
 							<span class="input-group-text">
@@ -60,14 +70,6 @@
 									</a>
 
 									
-									<!--<a href="#" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmarExclusao">
-										<s:text name="label.excluir"/>
-									</a> -->
-									
-									
-									<!--<a href="#" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmarExclusao">
-									    <s:text name="label.excluir"/>
-									</a>-->
 									
 									<s:a href="#" class="btn btn-danger btn-excluir" 
 									     data-bs-toggle="modal" data-bs-target="#confirmarExclusao" 

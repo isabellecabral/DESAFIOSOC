@@ -10,7 +10,7 @@
 	<body class="bg-secondary">
 
 		<div class="container">
-			<s:form action="%{funcionarioVo.rowid != null ? 'atualizarFuncionarios' : 'novoFuncionarios'}" >
+			<s:form action="%{funcionarioVo.rowid != null ? 'atualizarFuncionarios' : 'salvarFuncionarios'}" >
 			<!--<s:hidden name="funcionarioVo.rowid"/>-->
 				<div class="card mt-5">
 					<div class="card-header">

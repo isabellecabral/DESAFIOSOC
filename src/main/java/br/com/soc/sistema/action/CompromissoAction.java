@@ -1,5 +1,7 @@
 package br.com.soc.sistema.action;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,7 +14,6 @@ import br.com.soc.sistema.vo.AgendaVo;
 import br.com.soc.sistema.vo.CompromissoVo;
 import br.com.soc.sistema.vo.FuncionarioVo;
 
-//ARRUMAR VALIDAÇÃO DUPLICADA EM ATUALIZAR E NOVO
 
 public class CompromissoAction extends Action{
 
@@ -25,129 +26,104 @@ public class CompromissoAction extends Action{
 	private AgendaBusiness agendaBusiness = new AgendaBusiness();
 	private FuncionarioBusiness funcionarioBusiness = new FuncionarioBusiness();
 	
+	private DateTimeFormatter dataFormatterBanco = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+	private DateTimeFormatter dataFormatterView = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+	
 	
 	
 	
 	public String todos() {
-		//evita duplicação de código ao invés do addAll.
-		compromissos = business.trazerTodosOsCompromissos();
-		agendas = agendaBusiness.trazerTodasAgendas();
-	    funcionarios = funcionarioBusiness.trazerTodosOsFuncionarios();
-		return SUCCESS;
-	}
-	
-	public String novo() {
+		
 		
 		carregarListas();
-		
-        if(!validarCompromissos()) {
-        	compromissoVo.setRowid(null);
-        	return INPUT;
-        }
-        
+		return SUCCESS;
+	}
+
+	
+	public String novo() {
+		compromissoVo = new CompromissoVo(); 
+		carregarListasParaForm();
+		return INPUT;
+	}
+	
+	public String salvar() {
         try {
             business.salvarCompromisso(compromissoVo);
         }catch(BusinessException e) {
+        	addActionError("Erro ao salvar compromisso: " + e.getMessage());
+    		carregarListasParaForm();	        
         	compromissoVo.setRowid(null);
-        	 addActionError("Erro ao salvar compromisso: " + e.getMessage());
-             return INPUT;
-        }    
-    
+            return INPUT;
+        }    	
+		carregarListas();	        
         return REDIRECT;
 	}
 	
 	
-	
-	 public String editar() {
-		 
-	 	carregarListas();
-        if (compromissoVo.getRowid() == null)
-            return REDIRECT;
-
-        compromissoVo = business.buscarCompromissoPor(compromissoVo.getRowid());
+	 public String editar() {		 
+        if (compromissoVo.getRowid() != null) {
+        	compromissoVo = business.buscarCompromissoPor(compromissoVo.getRowid());
+        	
+        	 if (compromissoVo.getData() != null && !compromissoVo.getData().isEmpty()) {
+                 LocalDate data = LocalDate.parse(compromissoVo.getData(), dataFormatterBanco);
+                 compromissoVo.setData(data.format(dataFormatterView));
+             }
+        }
+        else {
+        	compromissoVo = new CompromissoVo();
+        }
+        carregarListasParaForm();
         return INPUT;
     }
 	 
 	 
-	 public String atualizar() {
-		 	 
-		carregarListas();
-		 
-		if(!validarCompromissos()) {
-			return INPUT;
-		}
-        
+	 public String atualizar() {	 	 
         try {
             business.atualizarCompromisso(compromissoVo);
-        } catch (BusinessException e) {
+        }catch (BusinessException e) {
             addActionError("Erro ao atualizar compromisso: " + e.getMessage());
+            carregarListasParaForm();	        
             return INPUT;
         }
-
+		carregarListas();
         return REDIRECT;
 	 }
+
+	 
 	 
 	 public String excluir() {
-		 try {
-	            business.excluirCompromisso(compromissoVo);
-	        } catch (BusinessException e) {
-	            addActionError("Erro ao excluir compromisso: " + e.getMessage());
-	            return INPUT;
-	        }
-			 return REDIRECT;
-	    
+		try {
+            business.excluirCompromisso(compromissoVo);
+        }catch (BusinessException e) {
+            addActionError("Erro ao excluir compromisso: " + e.getMessage());
+            carregarListas();
+            return INPUT;
+        }
+		carregarListas();
+		return REDIRECT;  
 	 }
 	 
-	//VALIDAÇÕES -------------------------------------------------------------------------------------------------------------
+	//CARREGAMENTO-------------------------------------------------------------------------------------------------------------
+	 
+	 private void carregarListasParaForm() {
+		 agendas = agendaBusiness.trazerTodasAgendas();
+		 funcionarios = funcionarioBusiness.trazerTodosOsFuncionarios();
+	 }
 	 
 	 private void carregarListas() {
-		    agendas = agendaBusiness.trazerTodasAgendas();
-		    funcionarios = funcionarioBusiness.trazerTodosOsFuncionarios();
+		 
+		 compromissos = business.trazerTodosOsCompromissos();
+		 
+		  for (CompromissoVo c : compromissos) {
+		        if (c.getData() != null && !c.getData().isEmpty()) {
+		            LocalDate data = LocalDate.parse(c.getData(), dataFormatterBanco);
+		            c.setData(data.format(dataFormatterView));
+		        }
+		    }
+		 carregarListasParaForm();
+		 
 	}
 	 
-	 private boolean validarCompromissos() {
-		 boolean valido = true;
-		 
-		 if(compromissoVo.getFuncionarioId() == null || compromissoVo.getFuncionarioId().trim().isEmpty()) {
-			addActionError("O funcionário responsável é obrigatório.");
-			valido = false;
-		 }else {
-			 try {
-	                funcionarioBusiness.buscarFuncionarioPor(compromissoVo.getFuncionarioId());
-			 }catch (BusinessException e) {
-	                addActionError("Funcionário não existe.");
-	                valido = false;
-	            }
-		 }
-		 if (compromissoVo.getAgendaId() == null || compromissoVo.getAgendaId().trim().isEmpty()) {
-	            addActionError("A agenda é obrigatória.");
-	            valido = false;
-	        } else {
-	            try {
-	                agendaBusiness.buscarAgendaPor(compromissoVo.getAgendaId());
-	            } catch (BusinessException e) {
-	                addActionError("Agenda não existe.");
-	                valido = false;
-	            }
-	        }
-
-	        if (compromissoVo.getDescricao() == null || compromissoVo.getDescricao().trim().isEmpty()) {
-	            addActionError("A descrição do compromisso é obrigatória.");
-	            valido = false;
-	        }
-
-	        if (compromissoVo.getData() == null) {
-	            addActionError("A data do compromisso é obrigatória.");
-	            valido = false;
-	        }
-	        if (compromissoVo.getHora() == null) {
-	            addActionError("A hora do compromisso é obrigatória.");
-	            valido = false;
-	        }
-
-	        return valido;
-		 
-	 }
 	
 	
 	//GETTERS E SETTERS --------------------------------------------------------------------------------------------------

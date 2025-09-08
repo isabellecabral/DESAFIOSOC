@@ -30,3 +30,12 @@ VALUES (1, 2, 'Reunião com cliente', '2025-09-07', '16:00:00');
 
 INSERT INTO compromisso (funcionario_id, agenda_id, descricao, data, hora)
 VALUES (2, 3, 'Apresentação do projeto', '2025-09-08', '09:30:00');
+
+
+
+ALTER TABLE compromisso
+ADD CONSTRAINT fk_agenda
+FOREIGN KEY (agenda_id)
+REFERENCES agenda(rowid)
+ON DELETE RESTRICT;
+

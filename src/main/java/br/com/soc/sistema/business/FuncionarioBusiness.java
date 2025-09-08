@@ -22,9 +22,9 @@ public class FuncionarioBusiness {
 	}	
 	
 	public void salvarFuncionario(FuncionarioVo funcionarioVo) {
+		
+		validarCamposObrigatorios(funcionarioVo);
 		try {
-			if(funcionarioVo.getNome().isEmpty())
-				throw new IllegalArgumentException("Nome nao pode ser em branco");
 			
 			dao.insertFuncionario(funcionarioVo);
 		} catch (Exception e) {
@@ -34,20 +34,25 @@ public class FuncionarioBusiness {
 	}	
 	
 	public void atualizarFuncionario (FuncionarioVo funcionarioVo) {
+		
+		validarCamposObrigatorios(funcionarioVo);
 		try {
-			 	System.out.println("Atualizando funcionário com rowid = " + funcionarioVo.getRowid());
-			if(funcionarioVo.getNome().isEmpty())
-		        throw new BusinessException("Nome não pode ser vazio");
+			System.out.println("Atualizando funcionário com rowid = " + funcionarioVo.getRowid());
 			dao.updateFuncionario(funcionarioVo);
 		}catch(Exception e) {
 			throw new BusinessException("Nao foi possivel realizar a Atualização do registro");
 		}
 	}
 	
-	public void excluirFuncionario (FuncionarioVo funcionarioVo) {
-		//IMPLEMENTAR VALIDAÇÃO DE COMPROMISSOS DEPOIS
-		
-		dao.deleteFuncionario(funcionarioVo);
+	public String excluirFuncionario (FuncionarioVo funcionarioVo) {
+	  	
+	    
+	    try {	
+			dao.deleteFuncionario(funcionarioVo);
+			return "Funcionário e seus compromissos excluídos com sucesso";
+		}catch(Exception e) {
+			throw new BusinessException("Não foi possível excluir o funcionário");
+		}
 	}
 	
 	public List<FuncionarioVo> filtrarFuncionarios(FuncionarioFilter filter){
@@ -55,9 +60,18 @@ public class FuncionarioBusiness {
 		
 		switch (filter.getOpcoesCombo()) {
 			case ID:
+				
+				 String valor = filter.getValorBusca();
+				    if (valor == null || valor.trim().isEmpty()) {
+				    	 funcionarios.addAll(dao.findAllFuncionarios());
+				         break;				    
+				         }
 				try {
 					Integer codigo = Integer.parseInt(filter.getValorBusca());
-					funcionarios.add(dao.findByCodigo(codigo));
+					FuncionarioVo f = dao.findByCodigo(codigo);
+					if(f!=null) {
+						funcionarios.add(f);
+					}
 				}catch (NumberFormatException e) {
 					throw new BusinessException(FOI_INFORMADO_CARACTER_NO_LUGAR_DE_UM_NUMERO);
 				}
@@ -77,6 +91,17 @@ public class FuncionarioBusiness {
 			return dao.findByCodigo(cod);
 		}catch (NumberFormatException e) {
 			throw new BusinessException(FOI_INFORMADO_CARACTER_NO_LUGAR_DE_UM_NUMERO);
+		}
+	}
+	
+	
+	
+	//VALIDAÇÕES --------------------------------------------------------------------------------------------------------
+	
+	
+	public void validarCamposObrigatorios(FuncionarioVo funcionarioVo) {
+		if(funcionarioVo.getNome().isEmpty() || funcionarioVo.getNome().trim().isEmpty()) {
+			throw new BusinessException("Nome do Funcionario não pode ser em branco");
 		}
 	}
 }

@@ -3,6 +3,8 @@ package br.com.soc.sistema.action;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.opensymphony.xwork2.ActionContext;
+
 import br.com.soc.sistema.business.AgendaBusiness;
 import br.com.soc.sistema.exception.BusinessException;
 import br.com.soc.sistema.infra.Action;
@@ -20,75 +22,64 @@ public class AgendaAction extends Action{
 	}
 	
 	public String novo() {
-		if(agendaVo.getNome() == null|| agendaVo.getNome().isEmpty()) 
-		{
-	        addActionError("O nome da agenda é obrigatório.");
-			agendaVo.setRowid(null);
-			return INPUT;
-		}
 		
-        try {
-            business.salvarAgenda(agendaVo);
-        }catch(BusinessException e) {
-        	agendaVo.setRowid(null);
-        	 addActionError("Erro ao salvar compromisso: " + e.getMessage());
-             return INPUT;
-        }   
-        return REDIRECT;
+		agendaVo = new AgendaVo();
+		agendas = business.trazerTodasAgendas();
+		return INPUT;
+	}
+	
+	
+	public String salvar() {
+		try {
+		    	business.salvarAgenda(agendaVo);
+		    }catch(BusinessException e) {
+		    	addActionError("Erro ao salvar compromisso: " + e.getMessage());
+				agendas=business.trazerTodasAgendas();
+				agendaVo.setRowid(null);
+		        return INPUT;
+		    }   
+			agendas=business.trazerTodasAgendas();
+		    return REDIRECT;
 	}
 	
 	
 	public String editar() {
-		if(agendaVo.getRowid() == null)
-			return REDIRECT;
-		agendaVo = business.buscarAgendaPor(agendaVo.getRowid());
+		if(agendaVo.getRowid() != null) {	
+			agendaVo = business.buscarAgendaPor(agendaVo.getRowid());
+		}
+		else{
+			agendaVo = new AgendaVo();
+		}
+		agendas = business.trazerTodasAgendas();
 		return INPUT;
 	}
 	
-	/*
-	public String atualizar() {
-		
-		System.out.println("Agenda.rowid: " + agendaVo.getRowid());
-		System.out.println("Agenda.nome: " + agendaVo.getNome());
-		if(agendaVo.getRowid() ==null)
-			return REDIRECT;
-		business.atualizarAgenda(agendaVo);
-		return REDIRECT;
-	}*/
 	
 	public String atualizar() {
-	    System.out.println("Agenda.rowid: " + agendaVo.getRowid());
-	    System.out.println("Agenda.nome: " + agendaVo.getNome());
-
-	    if (agendaVo.getNome() == null || agendaVo.getNome().trim().isEmpty()) {
-	        addActionError("O nome da agenda é obrigatório.");
-	        return INPUT;
-	    }
-
-	    if (agendaVo.getPeriodoDisponivel() == null || agendaVo.getPeriodoDisponivel().trim().isEmpty()) {
-	        addActionError("O período (manhã/tarde/noite) é obrigatório.");
-	        return INPUT;
-	    }
 
 	    try {
 	        business.atualizarAgenda(agendaVo);
 	    } catch (BusinessException e) {
 	        addActionError("Erro ao atualizar agenda: " + e.getMessage());
+			agendas = business.trazerTodasAgendas();
 	        return INPUT;
 	    }
-
+		agendas = business.trazerTodasAgendas();
 	    return REDIRECT; 
 	}
 	
 	
 	public String excluir() {
 		
+		try {
+	        business.excluirAgenda(agendaVo);
+	        ActionContext.getContext().getSession().put("successMessage", "Agenda excluída com sucesso!");
 
-		if(agendaVo.getRowid() == null)
-            return REDIRECT;
-
-        // IMPLEMENTAR VALIDAÇÃO DE COMPROMISSOS
-        business.excluirAgenda(agendaVo);
+		}catch(BusinessException e){
+	        ActionContext.getContext().getSession().put("errorMessage", "Erro ao excluir Agenda: " + e.getMessage());
+			agendas = business.trazerTodasAgendas();
+		}
+		agendas = business.trazerTodasAgendas();
         return REDIRECT;
 	}
 	

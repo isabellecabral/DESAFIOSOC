@@ -131,13 +131,16 @@ public class FuncionarioDao extends Dao {
 				
 				int i=1;
 				ps.setInt(i++, Integer.parseInt(funcionarioVo.getRowid()));
-				ps.executeUpdate();
+				int linhasAfetadas = ps.executeUpdate();
+				
+				if(linhasAfetadas ==0) {
+		            throw new BusinessException("Funcionário não encontrado ou já foi excluído.");
+
+				}
 		 	} catch (NumberFormatException e) {
 		 		
-		 		//Rever o Construtor da Business Exception caso o futuro eu queira adicionar a mensagem original de erro
 		 		 throw new BusinessException("Código do funcionário inválido");
 		 	}catch (SQLException e) {
-				e.printStackTrace();
-			}
+		 		throw new BusinessException("Erro ao excluir funcionário: " + e.getMessage());			}
 	}
 }

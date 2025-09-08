@@ -9,7 +9,7 @@
 </head>
 <body class="bg-secondary">
 <div class="container">
-	<s:form id="formCompromisso" action="%{compromissoVo.rowid != null ? 'atualizarCompromissos' : 'novoCompromissos'}">
+	<s:form id="formCompromisso" action="%{compromissoVo.rowid != null ? 'atualizarCompromissos' : 'salvarCompromissos'}">
 	    <s:hidden name="compromissoVo.rowid"/>
         <div class="card mt-5">
             <div class="card-header">
@@ -71,7 +71,7 @@
                     <div class="col-sm-4">
                         <s:textfield cssClass="form-control" 
 						name="compromissoVo.data"
-						placeholder="2025-09-08"/>
+						placeholder="DD-MM-AAAA"/>
                     </div>
                 </div>
 
@@ -103,7 +103,7 @@
 <script>
 $(document).ready(function(){
     // Máscara para data YYYY-MM-DD
-    $('input[name="compromissoVo.data"]').mask('0000-00-00');
+    $('input[name="compromissoVo.data"]').mask('00-00-0000');
 
     // Máscara para hora HH:mm
     $('input[name="compromissoVo.hora"]').mask('00:00');
