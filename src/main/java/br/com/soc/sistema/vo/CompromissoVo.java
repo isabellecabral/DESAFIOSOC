@@ -8,8 +8,8 @@ public class CompromissoVo {
 	    private String agendaId;        
 	    private String funcionarioId;  
 	    private String descricao;
-	    private String data; // formato: yyyy-MM-dd
-	    private String hora; // formato: HH:mm                
+	    private String data; 
+	    private String hora;     
 
 	    public CompromissoVo() {}
 	    

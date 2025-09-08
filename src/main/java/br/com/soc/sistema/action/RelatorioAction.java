@@ -70,17 +70,14 @@ public class RelatorioAction extends Action{
         	
         	
         	
-        	//List<RelatorioVo> lista = business.gerarRelatorio(relatorioVo);
         	 this.relatorios = business.gerarRelatorio(relatorioVo);
              List<RelatorioVo> lista = this.relatorios;
              
              formatarDatas();
         	
-        	// Cria o workbook e a planilha
             Workbook workbook = new XSSFWorkbook();
             Sheet sheet = workbook.createSheet("Compromissos");
 
-            // Cria o cabeçalho
             Row header = sheet.createRow(0);
             String[] colunas = {"ID Funcionário", "Nome Funcionário", "ID Agenda", "Nome Agenda", "Data", "Hora"};
             for (int i = 0; i < colunas.length; i++) {
@@ -88,8 +85,7 @@ public class RelatorioAction extends Action{
                 cell.setCellValue(colunas[i]);
             }
 
-            // Preenche as linhas com os dados
-            //List<RelatorioVo> lista = this.relatorios; // usa a lista já filtrada
+
             int rowNum = 1;
             for (RelatorioVo r : lista) {
                 Row row = sheet.createRow(rowNum++);
@@ -97,21 +93,19 @@ public class RelatorioAction extends Action{
                 row.createCell(1).setCellValue(r.getFuncionarioNome());
                 row.createCell(2).setCellValue(r.getAgendaId());
                 row.createCell(3).setCellValue(r.getAgendaNome());
-                row.createCell(4).setCellValue(r.getDataString()); // formate se quiser dd/MM/yyyy
+                row.createCell(4).setCellValue(r.getDataString()); 
                 row.createCell(5).setCellValue(r.getHora());
             }
 
-            // Ajusta o tamanho das colunas
             for (int i = 0; i < colunas.length; i++) {
                 sheet.autoSizeColumn(i);
             }
 
-            // Configura a resposta HTTP
+
             HttpServletResponse response = ServletActionContext.getResponse();
             response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
             response.setHeader("Content-Disposition", "attachment; filename=compromissos.xlsx");
 
-            // Escreve o arquivo no OutputStream
             OutputStream out = response.getOutputStream();
             workbook.write(out);
             out.flush();
@@ -122,7 +116,7 @@ public class RelatorioAction extends Action{
             addActionError("Erro ao gerar Excel: " + e.getMessage());
         }
 
-        return NONE; // evita que o Struts tente renderizar JSP
+        return NONE; 
     }
     
     private void formatarDatas() {
@@ -131,11 +125,9 @@ public class RelatorioAction extends Action{
     	            String dataFormatada;
 
     	            if (r.getData() instanceof java.sql.Date) {
-    	                // Para java.sql.Date
     	                java.sql.Date sqlDate = (java.sql.Date) r.getData();
     	                dataFormatada = sqlDate.toLocalDate().format(dataFormatterView);
     	            } else if (r.getData() instanceof java.util.Date) {
-    	                // Para java.util.Date
     	                java.util.Date utilDate = (java.util.Date) r.getData();
     	                LocalDate dataLocal = utilDate.toInstant().atZone(java.time.ZoneId.systemDefault()).toLocalDate();
     	                dataFormatada = dataLocal.format(dataFormatterView);
@@ -148,7 +140,7 @@ public class RelatorioAction extends Action{
     }
     
     
- // GETTERS e SETTERS
+ // GETTERS e SETTERS ---------------------------------------------------------------------------------------------------------------------------------
     public RelatorioVo getRelatorioVo() { return relatorioVo; }
     public void setRelatorioVo(RelatorioVo relatorioVo) { this.relatorioVo = relatorioVo; }
 

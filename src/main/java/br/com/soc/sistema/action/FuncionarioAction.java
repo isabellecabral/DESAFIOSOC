@@ -27,13 +27,17 @@ public class FuncionarioAction extends Action {
 	}
 	
 	
-	//IMPLEMENTAR LISTA DE FUNCIONARIOS SE NÃO DER CERTO
 	
 	public String filtrar() {
 		if(filtrar.isNullOpcoesCombo())
 			return REDIRECT;
-		
-		funcionarios = business.filtrarFuncionarios(filtrar);
+		try {
+			
+			funcionarios = business.filtrarFuncionarios(filtrar);
+		}catch(BusinessException e) {
+        	addActionError("Erro ao filtrar funcionário: " + e.getMessage());
+
+		}
 		
 		return SUCCESS;
 	}
@@ -68,8 +72,6 @@ public class FuncionarioAction extends Action {
 
 	
 	public String atualizar() {
-	    System.out.println("FuncVo.rowid: " + funcionarioVo.getRowid());
-	    System.out.println("FuncVo.nome: " + funcionarioVo.getNome());
 
 	    try {
 	    	business.atualizarFuncionario(funcionarioVo);

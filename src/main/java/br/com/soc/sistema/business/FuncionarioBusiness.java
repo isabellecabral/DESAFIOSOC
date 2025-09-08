@@ -37,7 +37,6 @@ public class FuncionarioBusiness {
 		
 		validarCamposObrigatorios(funcionarioVo);
 		try {
-			System.out.println("Atualizando funcionário com rowid = " + funcionarioVo.getRowid());
 			dao.updateFuncionario(funcionarioVo);
 		}catch(Exception e) {
 			throw new BusinessException("Nao foi possivel realizar a Atualização do registro");
@@ -103,5 +102,8 @@ public class FuncionarioBusiness {
 		if(funcionarioVo.getNome().isEmpty() || funcionarioVo.getNome().trim().isEmpty()) {
 			throw new BusinessException("Nome do Funcionario não pode ser em branco");
 		}
+		if(funcionarioVo.getNome().matches(".*\\d.*")) { 
+	        throw new BusinessException("Nome do Funcionário não pode conter números");
+	    }
 	}
 }

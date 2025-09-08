@@ -9,7 +9,7 @@
 </head>
 <body class="bg-secondary">
 <div class="container">
-    <s:form action="%{agendaVo.rowid != null ? 'atualizarAgendas' : 'salvarAgendas'}">
+    <s:form id ="formAgenda" action="%{agendaVo.rowid != null ? 'atualizarAgendas' : 'salvarAgendas'}">
         <div class="card mt-5">
             <div class="card-header">
                 <div class="row">
@@ -58,13 +58,14 @@
             <div class="card-footer">
                 <div class="form-row">
                     <button class="btn btn-primary col-sm-4 offset-sm-1"><s:text name="label.salvar"/></button>
-                    <button type="reset" class="btn btn-secondary col-sm-4 offset-sm-2"><s:text name="label.limparFormulario"/></button>
+                    <button type="button" class="btn btn-secondary col-sm-4 offset-sm-2" onclick="limparFormularioAgenda()"><s:text name="label.limparFormulario"/></button>
                 </div>
             </div>
         </div>
     </s:form>
 </div>
 
+<script src="js/limparFormularioAgenda.js"></script>
 <script src="webjars/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

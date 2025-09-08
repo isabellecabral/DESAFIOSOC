@@ -11,7 +11,6 @@ public class RelatorioBusiness {
     private RelatorioDao dao = new RelatorioDao();
     
     public List<RelatorioVo> gerarRelatorio(RelatorioVo filtro) throws SQLException {
-        // Valida datas
 
     	
         if (filtro.getDataInicial() == null || filtro.getDataFinal() == null) {

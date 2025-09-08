@@ -32,9 +32,7 @@ public class CompromissoAction extends Action{
 	
 	
 	
-	public String todos() {
-		
-		
+	public String todos() {	
 		carregarListas();
 		return SUCCESS;
 	}
@@ -64,11 +62,14 @@ public class CompromissoAction extends Action{
         if (compromissoVo.getRowid() != null) {
         	compromissoVo = business.buscarCompromissoPor(compromissoVo.getRowid());
         	
-        	 if (compromissoVo.getData() != null && !compromissoVo.getData().isEmpty()) {
-                 LocalDate data = LocalDate.parse(compromissoVo.getData(), dataFormatterBanco);
-                 compromissoVo.setData(data.format(dataFormatterView));
-             }
+
+            if (compromissoVo.getData() != null && !compromissoVo.getData().isEmpty()) {
+                LocalDate data = LocalDate.parse(compromissoVo.getData(), dataFormatterBanco);
+                compromissoVo.setData(data.format(dataFormatterView));
+            }
+        	
         }
+        
         else {
         	compromissoVo = new CompromissoVo();
         }
@@ -103,7 +104,7 @@ public class CompromissoAction extends Action{
 		return REDIRECT;  
 	 }
 	 
-	//CARREGAMENTO-------------------------------------------------------------------------------------------------------------
+	//CARREGAR LISTAS-------------------------------------------------------------------------------------------------------------
 	 
 	 private void carregarListasParaForm() {
 		 agendas = agendaBusiness.trazerTodasAgendas();
@@ -115,10 +116,15 @@ public class CompromissoAction extends Action{
 		 compromissos = business.trazerTodosOsCompromissos();
 		 
 		  for (CompromissoVo c : compromissos) {
-		        if (c.getData() != null && !c.getData().isEmpty()) {
-		            LocalDate data = LocalDate.parse(c.getData(), dataFormatterBanco);
-		            c.setData(data.format(dataFormatterView));
-		        }
+			  try {
+				  
+				  if (c.getData() != null && !c.getData().isEmpty()) {
+					  LocalDate data = LocalDate.parse(c.getData(), dataFormatterBanco);
+					  c.setData(data.format(dataFormatterView));
+				  }
+			  }catch(Exception e) {
+				  
+			  }
 		    }
 		 carregarListasParaForm();
 		 

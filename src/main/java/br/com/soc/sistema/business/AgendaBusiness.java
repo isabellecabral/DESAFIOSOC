@@ -17,16 +17,12 @@ public class AgendaBusiness {
 	}
 
 	
-	//Listar todas as Agendas cadastradas
 	
 	 public List<AgendaVo> trazerTodasAgendas() {
 	        return dao.findAllAgendas();
     }
 	 
-	 
-	//OLHAR DEPOIS, ACHO QUE NÃO PRECISA ----------------------------------------------------------------------------------
-	//Buscar agendar através do nome, isso tem que mudar!!!!!!!!
-	 
+	 	 
 	 public List<AgendaVo> buscarAgendasPorNome(String nome) {
         if (nome == null || nome.trim().isEmpty()) {
             throw new BusinessException("Nome da agenda não pode ser vazio.");
@@ -34,9 +30,7 @@ public class AgendaBusiness {
         return dao.findAllByName(nome);
 	 }
 	 
-	 
-	 //Buscar agenda por meio do código
-	 
+	 	 
 	 public AgendaVo buscarAgendaPor(String codigo) {
 		 try {
 				Integer cod = Integer.parseInt(codigo);
@@ -47,9 +41,7 @@ public class AgendaBusiness {
 	 }
 	 
 	 //CRUD ---------------------------------------------------------------------------------------------
-	 
-	 //CRIAR E SALVAR AGENDA
-	   
+	 	   
     
     public void salvarAgenda(AgendaVo agendaVo) {
 	    
@@ -62,9 +54,7 @@ public class AgendaBusiness {
 			
 			}
     }
-    
-    //ATUALIZAR AGENDA
-   
+       
     
     public void atualizarAgenda(AgendaVo agendaVo) {
     	

@@ -13,7 +13,6 @@ import br.com.soc.sistema.vo.AgendaVo;
 
 public class AgendaDao extends Dao{
 
-	//MÉTODO PARA INSERIR NOVAS AGENDAS
 	
 	public void insertAgenda(AgendaVo agendaVo) {
 		StringBuilder query = new StringBuilder("INSERT INTO agenda (nm_agenda,periodo_disponivel) values (?,?)");
@@ -31,7 +30,6 @@ public class AgendaDao extends Dao{
 		}
 	}
 	
-	//MÉTODO PARA DAR SELECT NAS AGENDAS, depois ver se cabe um * no Select
 	
 	public List<AgendaVo> findAllAgendas() {
 		StringBuilder query = new StringBuilder("SELECT rowid id, nm_agenda nome, periodo_disponivel periodo FROM agenda");
@@ -57,7 +55,6 @@ public class AgendaDao extends Dao{
 	}
 	
 	
-	//FAZER SELECT A PARTIR DO NOME DA AGENDA
 	
 	public List<AgendaVo> findAllByName(String nome){
 		 StringBuilder query = new StringBuilder("SELECT rowid id, nm_agenda nome, periodo_disponivel periodo FROM agenda ")
@@ -88,7 +85,6 @@ public class AgendaDao extends Dao{
 	}
 	
 	
-	//FAZER SELECT A PARTIR DO CÓDIGO
 	
 	public AgendaVo findByCodigo(Integer codigo){
         StringBuilder query = new StringBuilder("SELECT rowid id, nm_agenda nome, periodo_disponivel periodo FROM agenda ")
@@ -117,8 +113,6 @@ public class AgendaDao extends Dao{
     }
 	
 	
-	//FAZER UPDATE
-	
 	
 	public void updateAgenda(AgendaVo agendaVo) throws Exception {
 		StringBuilder query = new StringBuilder("UPDATE agenda SET nm_agenda = ?, periodo_disponivel = ? WHERE rowid = ?");
@@ -138,7 +132,6 @@ public class AgendaDao extends Dao{
 
 	}
 	
-	//DELETAR AGENDA -> IMPLEMENTAR LÓGICA DE NÃO PERMITIR APAGAR SE TIVER COMPROMISSO NO FUTURO
 	
 	 public void deleteAgenda(AgendaVo agendaVo) {
 

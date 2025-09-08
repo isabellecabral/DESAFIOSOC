@@ -36,8 +36,6 @@ public class CompromissoBusiness {
 	
 	public void salvarCompromisso(CompromissoVo compromissoVo) {
 		
-			LocalDate data = LocalDate.parse(compromissoVo.getData(), dataFormatterEntrada);
-			compromissoVo.setData(data.format(dataFormatter));
 		
 			validarCamposObrigatorios(compromissoVo);	
 			validarFuncionario(compromissoVo.getFuncionarioId());
@@ -45,6 +43,9 @@ public class CompromissoBusiness {
 			validarDisponibilidade(compromissoVo);
 		try {	
 			
+			LocalDate data = LocalDate.parse(compromissoVo.getData(), dataFormatterEntrada);
+			compromissoVo.setData(data.format(dataFormatter)); 
+		
 			dao.insertCompromisso(compromissoVo);
 		} catch (Exception e) {
 			throw new BusinessException("Nao foi possivel realizar a inclusao do compromisso");
@@ -55,14 +56,14 @@ public class CompromissoBusiness {
 	
 	public void atualizarCompromisso(CompromissoVo compromissoVo) {
 
-		LocalDate data = LocalDate.parse(compromissoVo.getData(), dataFormatterEntrada);
-		compromissoVo.setData(data.format(dataFormatter));
-		
+	
 		validarCamposObrigatorios(compromissoVo);
 		validarFuncionario(compromissoVo.getFuncionarioId());
 		validarAgenda(compromissoVo.getAgendaId());
 		validarDisponibilidade(compromissoVo);
 		try {
+			LocalDate data = LocalDate.parse(compromissoVo.getData(), dataFormatterEntrada);
+			compromissoVo.setData(data.format(dataFormatter)); 
 			
 			dao.updateCompromisso(compromissoVo);
 		}catch(Exception e) {
@@ -136,14 +137,19 @@ public class CompromissoBusiness {
 	public void validarDisponibilidade(CompromissoVo compromissoVo) {
 		
 		LocalTime hora;
+		LocalDate data;
 
 		try {
 			hora = LocalTime.parse(compromissoVo.getHora(), horaFormatter);
-            LocalDate.parse(compromissoVo.getData(), dataFormatter);
+            //data = LocalDate.parse(compromissoVo.getData(), dataFormatter);
+			data = LocalDate.parse(compromissoVo.getData(), dataFormatterEntrada);
         } catch (Exception e) {
             throw new BusinessException("Data ou hora inválida.");
         }
-	    	 
+	    
+		if (data.isBefore(LocalDate.now())) {
+		    throw new BusinessException("Não é permitido marcar compromissos em datas passadas.");
+		}
 
 	    AgendaVo agenda = agendaDao.findByCodigo(Integer.parseInt(compromissoVo.getAgendaId()));
 	    if (agenda != null) {
@@ -157,7 +163,7 @@ public class CompromissoBusiness {
 		    }
 		    if ("Ambos".equalsIgnoreCase(periodo) && (hora.isBefore(LocalTime.of(6,0)) || hora.isAfter(LocalTime.of(18,0)))) {
 		    
-		            throw new BusinessException("Compromissos dessa agenda só podem ser marcados entre 06h e 18h.");
+		        throw new BusinessException("Compromissos dessa agenda só podem ser marcados entre 06h e 18h.");
 		     }
 		    
 	    }

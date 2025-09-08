@@ -16,7 +16,7 @@
 }
 </style>
 
-    <!-- Filtros do relatório -->
+
     <div class="row mb-3">
         <div class="col-sm-12">
             <s:form action="gerarRelatorios">
@@ -25,7 +25,7 @@
                 <div class="row g-2 align-items-end">
                     <div class="col-auto">
                         <label><s:text name="label.filtro.dataInicial"/></label>
-                        <!-- input puro para garantir type="date" -->
+
                         <input type="date" name="relatorioVo.dataInicial" value="%{relatorioVo.dataInicial}" class="form-control"/>
                     </div>
                     <div class="col-auto">
@@ -40,11 +40,10 @@
         </div>
     </div>
 
-    <!-- Mensagens -->
+
     <s:actionmessage cssClass="alert alert-info"/>
     <s:actionerror cssClass="alert alert-danger"/>
 
-    <!-- Tabela de resultados -->
     <div class="row">
         <table class="table table-light table-striped align-middle">
             <thead>
@@ -76,14 +75,14 @@
 	    <tfoot class="table-secondary">
 	        <tr>
 	            <td colspan="6">
-	                <!-- Botão Exportar Excel -->
+
 	                <s:form action="exportarExcelRelatorios" theme="simple" method="post" style="display:inline-block;">
 	                    <s:hidden name="relatorioVo.dataInicial" value="%{relatorioVo.dataInicial}" />
 	                    <s:hidden name="relatorioVo.dataFinal" value="%{relatorioVo.dataFinal}" />
 	                    <s:submit value="%{getText('label.exportar.excel')}" cssClass="btn btn-success"/>
 	                </s:form>
 
-	                <!-- Botão Imprimir -->
+
 	                <button class="btn btn-warning" onclick="window.print()" style="margin-left:10px;">
 	                    <s:text name="label.imprimir.relatorio"/>
 	                </button>

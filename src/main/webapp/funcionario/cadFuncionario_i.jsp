@@ -10,8 +10,7 @@
 	<body class="bg-secondary">
 
 		<div class="container">
-			<s:form action="%{funcionarioVo.rowid != null ? 'atualizarFuncionarios' : 'salvarFuncionarios'}" >
-			<!--<s:hidden name="funcionarioVo.rowid"/>-->
+			<s:form id = "formFuncionario" action="%{funcionarioVo.rowid != null ? 'atualizarFuncionarios' : 'salvarFuncionarios'}" >
 				<div class="card mt-5">
 					<div class="card-header">
 						<div class="row">
@@ -57,7 +56,7 @@
 					<div class="card-footer">
 						<div class="form-row">
 							<button class="btn btn-primary col-sm-4 offset-sm-1">Salvar</button>
-							<button type="reset" class="btn btn-secondary col-sm-4 offset-sm-2">Limpar Formulario</button>
+							<button type="button" class="btn btn-secondary col-sm-4 offset-sm-2" onclick="limparFormularioFuncionario()">Limpar Formulario</button>
 						</div>
 					</div>
 				</div>
@@ -65,5 +64,6 @@
 		</div>
 		
 		<script src="webjars/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+		<script src="js/limparFormularioFuncionario.js"></script>
 	</body>
 </html>

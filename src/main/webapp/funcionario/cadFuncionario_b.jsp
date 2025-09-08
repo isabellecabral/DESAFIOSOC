@@ -12,7 +12,6 @@
 			<div class="row mt-5 mb-2">
 				<div class="col-sm p-0">
 					
-					<!--ESTUDAR MELHOR ISSO DEPOIS-->
 					<s:if test="#session.successMessage != null">
 					    <div class="alert alert-success">
 					        <s:property value="#session.successMessage" />
